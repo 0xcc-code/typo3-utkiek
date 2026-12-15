@@ -1,0 +1,16 @@
+# Utkiek badge. The image comes from the database of this website, the
+# browser of a visitor does not contact Utkiek. Prints nothing while there is
+# no badge to show.
+#
+# In a Fluid template:  <f:cObject typoscriptObjectPath="lib.utkiekBadge" />
+# Alignment:            lib.utkiekBadge.align = center   (left, center, right)
+lib.utkiekBadge = USER
+lib.utkiekBadge {
+  userFunc = Utkiek\Utkiek\Frontend\BadgeRenderer->render
+}
+
+# Content element "Utkiek Badge"
+tt_content.utkiek_badge =< lib.utkiekBadge
+tt_content.utkiek_badge {
+  alignField = tx_utkiek_align
+}

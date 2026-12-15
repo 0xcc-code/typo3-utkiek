@@ -1,0 +1,8 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<form method="post" action="{formUrl}" class="utkiek-inline-form">
+    <input type="hidden" name="site" value="{site}" />
+    <input type="hidden" name="action" value="{action}" />
+    <input type="hidden" name="utkiek_token" value="{token}" />
+    <button type="submit" class="btn {f:if(condition: class, then: class, else: 'btn-default')}">{label}</button>
+</form>
+</html>

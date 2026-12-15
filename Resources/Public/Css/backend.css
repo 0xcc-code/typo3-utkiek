@@ -1,0 +1,145 @@
+/* Utkiek: backend module and dashboard widget. */
+.utkiek h2 {
+	margin-top: 2em;
+}
+
+.utkiek-module > p,
+.utkiek-lead,
+.utkiek-steps,
+.utkiek-note,
+.utkiek-table,
+.utkiek-rows {
+	max-width: 60rem;
+}
+
+.utkiek-sites,
+.utkiek-tabs {
+	margin-bottom: 1.5em;
+}
+
+.utkiek-steps li {
+	margin-bottom: 1.25em;
+	line-height: 1.6;
+}
+
+.utkiek-steps .btn,
+.utkiek-connect {
+	margin-top: 0.5em;
+}
+
+.utkiek-steps .btn + a {
+	margin-left: 0.75em;
+}
+
+.utkiek-connect {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.utkiek-key {
+	max-width: 28rem;
+	font-family: monospace;
+}
+
+.utkiek-rows th {
+	width: 16rem;
+}
+
+.utkiek-inline-form {
+	display: inline-block;
+	margin: 0;
+}
+
+.utkiek-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 12px 0;
+}
+
+.utkiek-dot {
+	display: inline-block;
+	width: 12px;
+	height: 12px;
+	margin-right: 8px;
+	border-radius: 50%;
+	background: #8c8f94;
+}
+
+.utkiek-dot-gruen {
+	background: #00a32a;
+}
+
+.utkiek-dot-gelb {
+	background: #dba617;
+}
+
+.utkiek-dot-rot {
+	background: #d63638;
+}
+
+.utkiek-ampel strong {
+	margin-right: 6px;
+}
+
+.utkiek-areas,
+.utkiek-findings {
+	margin: 0 0 12px;
+	padding: 0;
+	list-style: none;
+}
+
+.utkiek-areas li,
+.utkiek-findings li {
+	margin-bottom: 4px;
+}
+
+.utkiek-risk {
+	display: inline-block;
+	padding: 0 6px;
+	border-radius: 3px;
+	background: rgba(128, 128, 128, 0.18);
+	font-size: 11px;
+	line-height: 1.8;
+	white-space: nowrap;
+}
+
+.utkiek-risk-high {
+	background: #fcf0f1;
+	color: #8a2424;
+}
+
+.utkiek-new {
+	margin-left: 6px;
+	padding: 1px 6px;
+	border-radius: 3px;
+	background: #2271b1;
+	color: #fff;
+	font-size: 11px;
+}
+
+.utkiek-col-risk {
+	width: 7rem;
+}
+
+.utkiek-col-link {
+	width: 11rem;
+	text-align: right;
+	white-space: nowrap;
+}
+
+.utkiek-muted {
+	opacity: 0.75;
+}
+
+.utkiek-badge-preview img {
+	vertical-align: middle;
+}
+
+.utkiek-widget-site + .utkiek-widget-site {
+	margin-top: 1.5em;
+	padding-top: 1em;
+	border-top: 1px solid rgba(128, 128, 128, 0.3);
+}

@@ -1,0 +1,263 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Module" />
+
+<f:section name="Content">
+    <div class="utkiek utkiek-module">
+        <h1><img src="{f:uri.resource(path: 'EXT:utkiek/Resources/Public/Icons/Wordmark.svg')}" alt="Utkiek" height="32" /></h1>
+
+        <f:if condition="{mode} == 'none'">
+            <div class="alert alert-info">{l.no_sites}</div>
+        </f:if>
+
+        <f:if condition="{multiple}">
+            <nav class="utkiek-sites" aria-label="{l.site_select}">
+                <span class="utkiek-muted">{l.site_select}:</span>
+                <f:for each="{sites}" as="entry">
+                    <a href="{entry.url}" class="btn btn-sm {f:if(condition: entry.active, then: 'btn-primary', else: 'btn-default')}" {f:if(condition: entry.active, then: 'aria-current="page"')}>{entry.label}
+                        <span class="visually-hidden">({f:if(condition: entry.connected, then: l.site_connected, else: l.site_not_connected)})</span></a>
+                </f:for>
+            </nav>
+        </f:if>
+
+        <f:if condition="{mode} == 'setup'">
+            <f:render section="Setup" arguments="{_all}" />
+        </f:if>
+        <f:if condition="{mode} == 'connected'">
+            <ul class="nav nav-tabs utkiek-tabs">
+                <li class="nav-item"><a class="nav-link {f:if(condition: '{view} == \'result\'', then: 'active')}" href="{resultUrl}">{l.tab_result}</a></li>
+                <li class="nav-item"><a class="nav-link {f:if(condition: '{view} == \'settings\'', then: 'active')}" href="{settingsUrl}">{l.tab_settings}</a></li>
+            </ul>
+            <f:if condition="{view} == 'result'">
+                <f:then><f:render section="Result" arguments="{_all}" /></f:then>
+                <f:else><f:render section="Settings" arguments="{_all}" /></f:else>
+            </f:if>
+        </f:if>
+    </div>
+</f:section>
+
+<f:section name="SubdirectoryHint">
+    <f:if condition="{site.inSubdirectory}">
+        <div class="alert alert-warning">{l.subdirectory_hint}</div>
+    </f:if>
+</f:section>
+
+<f:section name="Setup">
+    <p class="utkiek-lead">{l.setup_lead}</p>
+    <f:render section="SubdirectoryHint" arguments="{_all}" />
+    <ol class="utkiek-steps">
+        <li>
+            <strong>{l.step1_title}</strong><br />
+            {l.step1_text}<br />
+            <a href="{setup.signupUrl}" class="btn btn-default" target="_blank" rel="noopener noreferrer">{l.create_account}</a>
+            <a href="{setup.plansUrl}" target="_blank" rel="noopener noreferrer">{l.plans_prices}</a>
+        </li>
+        <li>
+            <strong>{l.step2_title}</strong><br />
+            {l.step2_text}
+        </li>
+        <li>
+            <strong>{l.step3_title}</strong>
+            <f:if condition="{setup.keyFromEnvironment}">
+                <f:then><br />{setup.environmentText}</f:then>
+                <f:else>
+                    <form method="post" action="{formUrl}" class="utkiek-connect">
+                        <input type="hidden" name="site" value="{site.identifier}" />
+                        <input type="hidden" name="action" value="connect" />
+                        <input type="hidden" name="utkiek_token" value="{token}" />
+                        <label for="utkiek_site_key" class="visually-hidden">{l.website_key}</label>
+                        <input type="password" id="utkiek_site_key" name="site_key" class="form-control utkiek-key" autocomplete="off" spellcheck="false" placeholder="utks_…" required="required" />
+                        <button type="submit" class="btn btn-primary">{l.connect}</button>
+                    </form>
+                </f:else>
+            </f:if>
+        </li>
+    </ol>
+    <p class="utkiek-muted utkiek-note">
+        {l.privacy_note}
+        <a href="{setup.termsUrl}" target="_blank" rel="noopener noreferrer">{l.terms}</a> ·
+        <a href="{setup.privacyUrl}" target="_blank" rel="noopener noreferrer">{l.privacy_policy}</a>
+    </p>
+</f:section>
+
+<f:section name="Result">
+    <h2 class="visually-hidden">{l.heading_result}</h2>
+    <f:render partial="Status" arguments="{status: status, l: l, inWidget: 0}" />
+
+    <f:if condition="{result.available}">
+        <f:then>
+            <f:if condition="{result.changes}">
+                <h2>{l.since_previous}</h2>
+                <f:if condition="{result.changes.previous}">
+                    <p class="utkiek-muted">{result.changes.previous}</p>
+                </f:if>
+                <f:if condition="{result.changes.nothing}">
+                    <f:then><p>{l.nothing_changed}</p></f:then>
+                    <f:else>
+                        <f:if condition="{result.changes.newFindings}">
+                            <h3>{l.new_findings}</h3>
+                            <ul class="utkiek-list"><f:for each="{result.changes.newFindings}" as="text"><li>{text}</li></f:for></ul>
+                        </f:if>
+                        <f:if condition="{result.changes.newServices}">
+                            <h3>{l.new_services}</h3>
+                            <ul class="utkiek-list"><f:for each="{result.changes.newServices}" as="text"><li>{text}</li></f:for></ul>
+                        </f:if>
+                        <f:if condition="{result.changes.fixed}">
+                            <h3>{l.resolved}</h3>
+                            <ul class="utkiek-list"><f:for each="{result.changes.fixed}" as="text"><li>{text}</li></f:for></ul>
+                        </f:if>
+                    </f:else>
+                </f:if>
+            </f:if>
+
+            <h2>{l.heading_result}</h2>
+            <f:if condition="{result.noFindings}">
+                <f:then><p>{l.no_open_findings}</p></f:then>
+                <f:else>
+                    <p>{l.findings_intro}</p>
+                    <f:for each="{result.groups}" as="group">
+                        <f:if condition="{group.area}"><h3>{group.area}</h3></f:if>
+                        <div class="table-fit utkiek-table">
+                            <table class="table table-striped">
+                                <tbody>
+                                    <f:for each="{group.items}" as="finding">
+                                        <tr>
+                                            <td class="utkiek-col-risk"><span class="utkiek-risk utkiek-risk-{f:if(condition: finding.high, then: 'high', else: 'low')}">{finding.risk}</span></td>
+                                            <td>{finding.label}<f:if condition="{finding.new}"> <span class="utkiek-new">{l.new}</span></f:if></td>
+                                            <td class="utkiek-col-link">
+                                                <f:if condition="{finding.url}">
+                                                    <a href="{finding.url}" target="_blank" rel="noopener noreferrer">{l.details_at_utkiek}<span class="visually-hidden"> {finding.label}</span></a>
+                                                </f:if>
+                                            </td>
+                                        </tr>
+                                    </f:for>
+                                </tbody>
+                            </table>
+                        </div>
+                    </f:for>
+                </f:else>
+            </f:if>
+
+            <f:if condition="{result.services}">
+                <h2>{l.third_party_services}</h2>
+                <f:if condition="{result.services.none}">
+                    <f:then><p>{l.no_services}</p></f:then>
+                    <f:else>
+                        <f:if condition="{result.services.items}">
+                            <p>{l.services_intro}</p>
+                            <div class="table-fit utkiek-table">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr><th scope="col">{l.col_service}</th><th scope="col">{l.col_provider}</th><th scope="col">{l.col_category}</th><th scope="col">{l.col_country}</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <f:for each="{result.services.items}" as="service">
+                                            <tr>
+                                                <td>{service.name}<f:if condition="{service.new}"> <span class="utkiek-new">{l.new}</span></f:if></td>
+                                                <td>{service.provider}</td>
+                                                <td>{service.category}</td>
+                                                <td>{service.country}<f:if condition="{service.thirdCountry}"> <span class="utkiek-risk utkiek-risk-low">{l.outside_eu}</span></f:if></td>
+                                            </tr>
+                                        </f:for>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </f:if>
+                        <f:if condition="{result.services.unknown}"><p>{result.services.unknown}</p></f:if>
+                    </f:else>
+                </f:if>
+            </f:if>
+            <p class="utkiek-muted">{result.asOf}</p>
+        </f:then>
+        <f:else>
+            <f:if condition="{status.hasResult}"><p>{l.result_loading}</p></f:if>
+        </f:else>
+    </f:if>
+</f:section>
+
+<f:section name="Settings">
+    <f:for each="{settings.notices}" as="notice">
+        <div class="alert alert-{f:if(condition: '{notice.severity} == \'error\'', then: 'danger', else: notice.severity)}">{notice.text}</div>
+    </f:for>
+    <f:if condition="{update}">
+        <div class="alert alert-{f:if(condition: '{update.severity} == \'error\'', then: 'danger', else: 'info')}">{update.text}</div>
+    </f:if>
+    <f:render section="SubdirectoryHint" arguments="{_all}" />
+
+    <table class="table utkiek-rows">
+        <tbody>
+            <f:for each="{settings.rows}" as="row">
+                <tr><th scope="row">{row.label}</th><td>{row.value}</td></tr>
+            </f:for>
+        </tbody>
+    </table>
+    <div class="utkiek-actions">
+        <f:if condition="{settings.showVerify}">
+            <f:render partial="ActionButton" arguments="{formUrl: formUrl, token: token, site: site.identifier, action: 'verify', label: l.check_proof_now, class: 'btn-primary'}" />
+        </f:if>
+        <f:render partial="ActionButton" arguments="{formUrl: formUrl, token: token, site: site.identifier, action: 'refresh', label: l.update_status}" />
+        <f:if condition="{settings.portalUrl}">
+            <a href="{settings.portalUrl}" class="btn btn-default" target="_blank" rel="noopener noreferrer">{l.open_portal}</a>
+        </f:if>
+    </div>
+
+    <f:if condition="{settings.summary}">
+        <h2>{l.heading_result}</h2>
+        <f:if condition="{settings.summary.running}"><p>{l.scan_running_text}</p></f:if>
+        <f:if condition="{settings.summary.noResult}"><p>{l.no_result_yet}</p></f:if>
+        <f:if condition="{settings.summary.ampel}">
+            <p class="utkiek-ampel">
+                <span class="utkiek-dot utkiek-dot-{settings.summary.ampel.class}" aria-hidden="true"></span><strong>{settings.summary.ampel.label}</strong>
+                {settings.summary.ampel.summary}
+            </p>
+            <f:if condition="{settings.summary.last}"><p>{settings.summary.last}</p></f:if>
+            <p><a href="{resultUrl}" class="btn btn-default">{l.view_result}</a></p>
+        </f:if>
+    </f:if>
+
+    <f:if condition="{settings.badge}">
+        <h2>{l.badge}</h2>
+        <f:switch expression="{settings.badge.state}">
+            <f:case value="unavailable">
+                <p>{l.badge_unavailable} <a href="{status.plansUrl}" target="_blank" rel="noopener noreferrer">{l.compare_plans}</a></p>
+            </f:case>
+            <f:case value="off"><p>{l.badge_off}</p></f:case>
+            <f:case value="missing"><p>{l.badge_missing}</p></f:case>
+            <f:defaultCase>
+                <f:comment>Built and escaped in BadgeService::html().</f:comment>
+                <p class="utkiek-badge-preview"><f:format.raw>{settings.badge.html}</f:format.raw></p>
+                <p>{l.badge_howto}</p>
+                <p class="utkiek-muted utkiek-note">{l.badge_note}</p>
+            </f:defaultCase>
+        </f:switch>
+        <f:if condition="{scheduler.show}">
+            <div class="alert alert-info">{l.scheduler_hint}<br /><code>{scheduler.command}</code></div>
+        </f:if>
+    </f:if>
+
+    <h2>{l.autoscan}</h2>
+    <p class="utkiek-note">{l.autoscan_text}</p>
+    <f:if condition="{settings.autoscan.last}"><p>{settings.autoscan.last}</p></f:if>
+    <f:if condition="{settings.autoscan.planned}"><p>{settings.autoscan.planned}</p></f:if>
+    <div class="utkiek-actions">
+        <f:if condition="{settings.autoscan.enabled}">
+            <f:then>
+                <span class="utkiek-muted">{l.switched_on}</span>
+                <f:render partial="ActionButton" arguments="{formUrl: formUrl, token: token, site: site.identifier, action: 'autoscan_off', label: l.switch_off}" />
+            </f:then>
+            <f:else>
+                <span class="utkiek-muted">{l.switched_off}</span>
+                <f:render partial="ActionButton" arguments="{formUrl: formUrl, token: token, site: site.identifier, action: 'autoscan_on', label: l.switch_on}" />
+            </f:else>
+        </f:if>
+    </div>
+
+    <h2>{l.disconnect}</h2>
+    <p class="utkiek-note">{l.disconnect_text}</p>
+    <f:if condition="{settings.keyFromEnvironment}">
+        <f:then><p>{settings.environmentText}</p></f:then>
+        <f:else>
+            <f:render partial="ActionButton" arguments="{formUrl: formUrl, token: token, site: site.identifier, action: 'disconnect', label: l.disconnect, class: 'btn-danger'}" />
+        </f:else>
+    </f:if>
+</f:section>
+</html>

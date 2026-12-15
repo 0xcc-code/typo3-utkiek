@@ -1,0 +1,25 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Widget/Widget" />
+<f:section name="main">
+    <div class="utkiek utkiek-widget">
+        <f:if condition="{isAdmin}">
+            <f:if condition="{sites}">
+                <f:then>
+                    <f:for each="{sites}" as="status">
+                        <div class="utkiek-widget-site">
+                            <f:if condition="{multiple}">
+                                <h3>{status.siteLabel}</h3>
+                            </f:if>
+                            <f:render partial="Status" arguments="{status: status, l: l, inWidget: 1}" />
+                        </div>
+                    </f:for>
+                </f:then>
+                <f:else>
+                    <p>{l.connect_lead}</p>
+                    <p><a href="{setupUrl}" class="btn btn-primary">{l.set_up}</a></p>
+                </f:else>
+            </f:if>
+        </f:if>
+    </div>
+</f:section>
+</html>

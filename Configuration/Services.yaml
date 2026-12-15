@@ -1,0 +1,28 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Utkiek\Utkiek\:
+    resource: '../Classes/*'
+    exclude:
+      - '../Classes/Domain/Connection.php'
+      - '../Classes/Domain/SiteState.php'
+      - '../Classes/Api/Response.php'
+      - '../Classes/View/Translator.php'
+      - '../Classes/View/Presenter.php'
+      - '../Classes/View/DateFormatter.php'
+      - '../Classes/Widget/*'
+
+  Utkiek\Utkiek\Command\RefreshCommand:
+    tags:
+      - name: console.command
+        command: 'utkiek:refresh'
+        description: 'Fetches status, findings and badge from Utkiek for all connected websites.'
+        schedulable: true
+
+  # Called by TypoScript (USER), see Configuration/Sets/Badge/setup.typoscript.
+  Utkiek\Utkiek\Frontend\BadgeRenderer:
+    public: true
+    shared: false

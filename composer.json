@@ -1,0 +1,44 @@
+{
+	"name": "utkiek/utkiek",
+	"description": "Utkiek - Website check for cookies, trackers and external fonts. Connects a TYPO3 website to the Utkiek service and shows the result of the scans in the backend.",
+	"type": "typo3-cms-extension",
+	"license": "GPL-2.0-or-later",
+	"homepage": "https://utkiek.eu/typo3-website-check",
+	"keywords": [
+		"TYPO3 CMS",
+		"privacy",
+		"cookies",
+		"tracker",
+		"fonts",
+		"GDPR",
+		"DSGVO"
+	],
+	"authors": [
+		{
+			"name": "Utkiek",
+			"homepage": "https://utkiek.eu",
+			"role": "Developer"
+		}
+	],
+	"require": {
+		"php": ">=8.2",
+		"typo3/cms-core": "^13.4 || ^14.3",
+		"typo3/cms-backend": "^13.4 || ^14.3",
+		"typo3/cms-fluid": "^13.4 || ^14.3",
+		"typo3/cms-frontend": "^13.4 || ^14.3"
+	},
+	"suggest": {
+		"typo3/cms-dashboard": "Shows the result of the last scan as a dashboard widget",
+		"typo3/cms-scheduler": "Runs the console command utkiek:refresh regularly, which keeps the badge up to date"
+	},
+	"autoload": {
+		"psr-4": {
+			"Utkiek\\Utkiek\\": "Classes/"
+		}
+	},
+	"extra": {
+		"typo3/cms": {
+			"extension-key": "utkiek"
+		}
+	}
+}

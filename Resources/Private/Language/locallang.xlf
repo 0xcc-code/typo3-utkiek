@@ -1,0 +1,464 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+	<file source-language="en" datatype="plaintext" original="EXT:utkiek/Resources/Private/Language/locallang.xlf" product-name="utkiek">
+		<header/>
+		<body>
+			<trans-unit id="module_title">
+				<source>Utkiek</source>
+			</trans-unit>
+			<trans-unit id="module_description">
+				<source>Website check for cookies, trackers and external fonts</source>
+			</trans-unit>
+			<trans-unit id="widget_title">
+				<source>Utkiek</source>
+			</trans-unit>
+			<trans-unit id="widget_description">
+				<source>Result of the last Utkiek scan: traffic light, open findings, next scan</source>
+			</trans-unit>
+			<trans-unit id="ce_title">
+				<source>Utkiek Badge</source>
+			</trans-unit>
+			<trans-unit id="ce_description">
+				<source>Shows the Utkiek badge with the current result of your website. The image comes from your own server.</source>
+			</trans-unit>
+			<trans-unit id="ce_align">
+				<source>Alignment</source>
+			</trans-unit>
+			<trans-unit id="ce_align_none">
+				<source>Unchanged</source>
+			</trans-unit>
+			<trans-unit id="ce_align_left">
+				<source>Left</source>
+			</trans-unit>
+			<trans-unit id="ce_align_center">
+				<source>Centered</source>
+			</trans-unit>
+			<trans-unit id="ce_align_right">
+				<source>Right</source>
+			</trans-unit>
+			<trans-unit id="tab_result">
+				<source>Result</source>
+			</trans-unit>
+			<trans-unit id="tab_settings">
+				<source>Settings</source>
+			</trans-unit>
+			<trans-unit id="site_select">
+				<source>Website</source>
+			</trans-unit>
+			<trans-unit id="site_connected">
+				<source>connected</source>
+			</trans-unit>
+			<trans-unit id="site_not_connected">
+				<source>not connected</source>
+			</trans-unit>
+			<trans-unit id="no_sites">
+				<source>This installation has no website yet. Create a site configuration under "Site Management", "Sites" first.</source>
+			</trans-unit>
+			<trans-unit id="msg_connected">
+				<source>Connected. The proof of authorization is in place.</source>
+			</trans-unit>
+			<trans-unit id="msg_connected_pending">
+				<source>Connected, but Utkiek could not find the proof on your website yet. If you use a page cache, clear it and select "Check proof now".</source>
+			</trans-unit>
+			<trans-unit id="msg_verified">
+				<source>Utkiek found the proof of authorization.</source>
+			</trans-unit>
+			<trans-unit id="msg_verify_failed">
+				<source>Utkiek could not find the proof on your website. If you use a page cache, clear it and try again.</source>
+			</trans-unit>
+			<trans-unit id="msg_verify_limit">
+				<source>Too many attempts. Please try again in an hour.</source>
+			</trans-unit>
+			<trans-unit id="msg_refreshed">
+				<source>Status updated.</source>
+			</trans-unit>
+			<trans-unit id="msg_disconnected">
+				<source>Disconnected. The proof of authorization has been removed from this website.</source>
+			</trans-unit>
+			<trans-unit id="msg_key_format">
+				<source>This does not look like a website key. It starts with "utks_".</source>
+			</trans-unit>
+			<trans-unit id="msg_invalid_key">
+				<source>Utkiek does not accept this key. Create a new key in the portal and enter it here.</source>
+			</trans-unit>
+			<trans-unit id="msg_site_mismatch">
+				<source>This key belongs to a different website. Create a key for this website in the portal.</source>
+			</trans-unit>
+			<trans-unit id="msg_unreachable">
+				<source>Utkiek could not be reached. Please try again later.</source>
+			</trans-unit>
+			<trans-unit id="msg_failed">
+				<source>That did not work. Please try again later.</source>
+			</trans-unit>
+			<trans-unit id="msg_scan_started">
+				<source>The scan has started. The result appears here in a few minutes.</source>
+			</trans-unit>
+			<trans-unit id="msg_scan_running">
+				<source>A scan is already running.</source>
+			</trans-unit>
+			<trans-unit id="msg_scan_wait">
+				<source>A new scan is not possible yet. The result view shows when the next one is.</source>
+			</trans-unit>
+			<trans-unit id="msg_scan_unverified">
+				<source>A scan needs the proof of authorization first. Open the settings and select "Check proof now".</source>
+			</trans-unit>
+			<trans-unit id="msg_scan_inactive">
+				<source>This website is inactive in your Utkiek account. Open the portal for details.</source>
+			</trans-unit>
+			<trans-unit id="msg_scan_email">
+				<source>Please confirm the email address of your Utkiek account first.</source>
+			</trans-unit>
+			<trans-unit id="msg_autoscan_on">
+				<source>Scans after changes are switched on.</source>
+			</trans-unit>
+			<trans-unit id="msg_autoscan_off">
+				<source>Scans after changes are switched off.</source>
+			</trans-unit>
+			<trans-unit id="msg_not_allowed">
+				<source>You are not allowed to do this.</source>
+			</trans-unit>
+			<trans-unit id="update_required">
+				<source>This version of the Utkiek extension no longer works with Utkiek. Update the extension so that everything keeps working.</source>
+			</trans-unit>
+			<trans-unit id="update_recommended">
+				<source>A newer version of the Utkiek extension is available. Some functions are missing in this version.</source>
+			</trans-unit>
+			<trans-unit id="problem_invalid_key">
+				<source>Utkiek no longer accepts the website key of this website. Create a new key in the portal and enter it in the settings.</source>
+			</trans-unit>
+			<trans-unit id="problem_site_mismatch">
+				<source>The Utkiek website key belongs to a different website, for example because this site was copied. Create a key for this website in the portal.</source>
+			</trans-unit>
+			<trans-unit id="problem_grace">
+				<source>Utkiek no longer finds the proof of authorization on this website. Without it the scans pause after %s.</source>
+			</trans-unit>
+			<trans-unit id="proof_in_place">
+				<source>In place</source>
+			</trans-unit>
+			<trans-unit id="proof_grace">
+				<source>Missing, scans pause after %s</source>
+			</trans-unit>
+			<trans-unit id="proof_not_found">
+				<source>Not found yet</source>
+			</trans-unit>
+			<trans-unit id="subdirectory_hint">
+				<source>The base of this website lies in a subdirectory. Utkiek reads the start page of the domain, where this extension cannot place the proof. Use the DNS record from the Utkiek portal instead. The result is shown as usual.</source>
+			</trans-unit>
+			<trans-unit id="setup_lead">
+				<source>Utkiek looks at your website from the outside: which cookies, trackers and external fonts it loads, and whether legal notice and privacy policy can be found. This extension connects your website to your Utkiek account.</source>
+			</trans-unit>
+			<trans-unit id="step1_title">
+				<source>Create a Utkiek account</source>
+			</trans-unit>
+			<trans-unit id="step1_text">
+				<source>The first scan, a 14-day trial and the Free plan cost nothing. Continuous monitoring needs a paid plan.</source>
+			</trans-unit>
+			<trans-unit id="create_account">
+				<source>Create account</source>
+			</trans-unit>
+			<trans-unit id="plans_prices">
+				<source>Plans and prices</source>
+			</trans-unit>
+			<trans-unit id="step2_title">
+				<source>Create a website key</source>
+			</trans-unit>
+			<trans-unit id="step2_text">
+				<source>In the Utkiek portal, open your domain, go to "Einstellungen" and select "Website-Schlüssel erzeugen". Copy the key.</source>
+			</trans-unit>
+			<trans-unit id="step3_title">
+				<source>Enter the key here</source>
+			</trans-unit>
+			<trans-unit id="env_key">
+				<source>The key is set in the environment variable %s.</source>
+			</trans-unit>
+			<trans-unit id="env_key_disconnect">
+				<source>The key is set in the environment variable %s. Remove it there to disconnect.</source>
+			</trans-unit>
+			<trans-unit id="website_key">
+				<source>Website key</source>
+			</trans-unit>
+			<trans-unit id="connect">
+				<source>Connect</source>
+			</trans-unit>
+			<trans-unit id="privacy_note">
+				<source>Once you connect, this extension sends requests to utkiek.eu from your server. It transmits the website key, the address of this website and the version of the extension. Data of your visitors is not transmitted, and nothing is loaded in the browser of your visitors.</source>
+			</trans-unit>
+			<trans-unit id="terms">
+				<source>Terms</source>
+			</trans-unit>
+			<trans-unit id="privacy_policy">
+				<source>Privacy policy</source>
+			</trans-unit>
+			<trans-unit id="unreachable_last">
+				<source>Utkiek could not be reached at the last attempt. The status below is the last one received.</source>
+			</trans-unit>
+			<trans-unit id="row_website">
+				<source>Website</source>
+			</trans-unit>
+			<trans-unit id="row_plan">
+				<source>Plan</source>
+			</trans-unit>
+			<trans-unit id="plan_trial">
+				<source>%1$s, trial until %2$s</source>
+			</trans-unit>
+			<trans-unit id="row_proof">
+				<source>Proof of authorization</source>
+			</trans-unit>
+			<trans-unit id="row_state">
+				<source>State</source>
+			</trans-unit>
+			<trans-unit id="state_inactive">
+				<source>Inactive in your Utkiek account, no scans. Open the portal for details.</source>
+			</trans-unit>
+			<trans-unit id="row_key">
+				<source>Website key</source>
+			</trans-unit>
+			<trans-unit id="row_last_update">
+				<source>Last update</source>
+			</trans-unit>
+			<trans-unit id="check_proof_now">
+				<source>Check proof now</source>
+			</trans-unit>
+			<trans-unit id="update_status">
+				<source>Update status</source>
+			</trans-unit>
+			<trans-unit id="open_portal">
+				<source>Open in the Utkiek portal</source>
+			</trans-unit>
+			<trans-unit id="disconnect">
+				<source>Disconnect</source>
+			</trans-unit>
+			<trans-unit id="disconnect_text">
+				<source>Disconnecting revokes the key and removes the proof of authorization from this website. If it is your only proof, Utkiek pauses the scans after 14 days.</source>
+			</trans-unit>
+			<trans-unit id="heading_result">
+				<source>Result of the last scan</source>
+			</trans-unit>
+			<trans-unit id="scan_running_text">
+				<source>A scan is running. The result appears here in a few minutes.</source>
+			</trans-unit>
+			<trans-unit id="no_result_yet">
+				<source>There is no result yet.</source>
+			</trans-unit>
+			<trans-unit id="last_scan">
+				<source>Last scan: %s</source>
+			</trans-unit>
+			<trans-unit id="next_scan">
+				<source>Next scan: %s</source>
+			</trans-unit>
+			<trans-unit id="view_result">
+				<source>View the result</source>
+			</trans-unit>
+			<trans-unit id="badge">
+				<source>Badge</source>
+			</trans-unit>
+			<trans-unit id="badge_unavailable">
+				<source>The badge shows visitors the current result of your website. It is part of the Professional plan.</source>
+			</trans-unit>
+			<trans-unit id="compare_plans">
+				<source>Compare plans</source>
+			</trans-unit>
+			<trans-unit id="badge_off">
+				<source>The badge is switched off. In the Utkiek portal, open your domain, go to "Einstellungen" and switch on "Öffentliches Prüf-Siegel". Then select "Update status" here.</source>
+			</trans-unit>
+			<trans-unit id="badge_missing">
+				<source>The image of the badge could not be loaded yet. Select "Update status" to try again.</source>
+			</trans-unit>
+			<trans-unit id="badge_howto">
+				<source>Add the content element "Utkiek Badge" where the badge should appear. For the footer of your template use the TypoScript object lib.utkiekBadge. Both need the TypoScript of this extension: add the site set "Utkiek badge" to this website (Site Management, Sites) or, if the website uses a TypoScript record, include "Utkiek badge" there.</source>
+			</trans-unit>
+			<trans-unit id="badge_note">
+				<source>The image is stored on this website, so the browser of your visitors does not contact Utkiek. Only a click on the badge opens the verification page at Utkiek. The image is renewed whenever the status is updated: when you open this module and when the console command utkiek:refresh runs. If that does not happen for two days, the badge disappears until the next successful update.</source>
+			</trans-unit>
+			<trans-unit id="scheduler_hint">
+				<source>The console command utkiek:refresh has not run in the last two days. Without it the badge is only renewed when someone opens this module. Set it up as a task in the scheduler ("Execute console commands") or as a cron job, for example once an hour:</source>
+			</trans-unit>
+			<trans-unit id="autoscan">
+				<source>Scan after changes</source>
+			</trans-unit>
+			<trans-unit id="autoscan_text">
+				<source>New cookies, trackers and external fonts usually arrive with an extension or an update. This extension notices when TYPO3 or an extension has been installed, removed or updated and then asks Utkiek for a scan, at most once every six hours. It looks when you open this module or the dashboard and when the console command utkiek:refresh runs. Whether the scan starts depends on your plan.</source>
+			</trans-unit>
+			<trans-unit id="autoscan_last">
+				<source>Last request on %1$s: %2$s</source>
+			</trans-unit>
+			<trans-unit id="autoscan_planned">
+				<source>A change was noticed. Next request: %s</source>
+			</trans-unit>
+			<trans-unit id="switched_on">
+				<source>Switched on.</source>
+			</trans-unit>
+			<trans-unit id="switch_off">
+				<source>Switch off</source>
+			</trans-unit>
+			<trans-unit id="switched_off">
+				<source>Switched off.</source>
+			</trans-unit>
+			<trans-unit id="switch_on">
+				<source>Switch on</source>
+			</trans-unit>
+			<trans-unit id="autoscan_result_started">
+				<source>Scan started.</source>
+			</trans-unit>
+			<trans-unit id="autoscan_result_plan">
+				<source>No scan: your plan does not include scans after changes.</source>
+			</trans-unit>
+			<trans-unit id="autoscan_result_wait">
+				<source>No scan: the last one was only a moment ago.</source>
+			</trans-unit>
+			<trans-unit id="autoscan_result_running">
+				<source>No new scan: one was already running.</source>
+			</trans-unit>
+			<trans-unit id="autoscan_result_unverified">
+				<source>No scan: the proof of authorization is missing.</source>
+			</trans-unit>
+			<trans-unit id="autoscan_result_email">
+				<source>No scan: the email address of your Utkiek account is not confirmed.</source>
+			</trans-unit>
+			<trans-unit id="autoscan_result_inactive">
+				<source>No scan: this website is inactive in your Utkiek account.</source>
+			</trans-unit>
+			<trans-unit id="autoscan_result_invalid_key">
+				<source>No scan: Utkiek did not accept the website key.</source>
+			</trans-unit>
+			<trans-unit id="autoscan_result_unreachable">
+				<source>No scan: Utkiek could not be reached.</source>
+			</trans-unit>
+			<trans-unit id="autoscan_result_failed">
+				<source>No scan: that did not work.</source>
+			</trans-unit>
+			<trans-unit id="ampel_green">
+				<source>Green</source>
+			</trans-unit>
+			<trans-unit id="ampel_yellow">
+				<source>Yellow</source>
+			</trans-unit>
+			<trans-unit id="ampel_red">
+				<source>Red</source>
+			</trans-unit>
+			<trans-unit id="ampel_none">
+				<source>No result yet</source>
+			</trans-unit>
+			<trans-unit id="findings_summary">
+				<source>High risk: %1$d · Further findings: %2$d</source>
+			</trans-unit>
+			<trans-unit id="no_open_findings">
+				<source>No open findings</source>
+			</trans-unit>
+			<trans-unit id="connect_lead">
+				<source>Connect this website to your Utkiek account to see which cookies, trackers and external fonts it loads.</source>
+			</trans-unit>
+			<trans-unit id="set_up">
+				<source>Set up</source>
+			</trans-unit>
+			<trans-unit id="connection_broken">
+				<source>The connection to Utkiek no longer works.</source>
+			</trans-unit>
+			<trans-unit id="open_settings">
+				<source>Open settings</source>
+			</trans-unit>
+			<trans-unit id="loading_status">
+				<source>The status could not be loaded yet. Reload this page in a moment.</source>
+			</trans-unit>
+			<trans-unit id="site_inactive">
+				<source>This website is inactive in your Utkiek account and is not scanned. Open the portal for details.</source>
+			</trans-unit>
+			<trans-unit id="not_verified_yet">
+				<source>Utkiek has not found the proof of authorization yet, so no scan has started.</source>
+			</trans-unit>
+			<trans-unit id="most_important">
+				<source>Most important findings</source>
+			</trans-unit>
+			<trans-unit id="locked_checks.one">
+				<source>%d more check runs in the Professional plan.</source>
+			</trans-unit>
+			<trans-unit id="locked_checks.other">
+				<source>%d more checks run in the Professional plan.</source>
+			</trans-unit>
+			<trans-unit id="next_manual_scan">
+				<source>Next manual scan possible from %s</source>
+			</trans-unit>
+			<trans-unit id="scan_now">
+				<source>Scan now</source>
+			</trans-unit>
+			<trans-unit id="all_findings">
+				<source>All findings</source>
+			</trans-unit>
+			<trans-unit id="view_in_portal">
+				<source>View result in the portal</source>
+			</trans-unit>
+			<trans-unit id="stale_status">
+				<source>Utkiek could not be reached. Status as of %s</source>
+			</trans-unit>
+			<trans-unit id="since_previous">
+				<source>Since the previous scan</source>
+			</trans-unit>
+			<trans-unit id="previous_scan">
+				<source>Previous scan: %s</source>
+			</trans-unit>
+			<trans-unit id="nothing_changed">
+				<source>Nothing has changed.</source>
+			</trans-unit>
+			<trans-unit id="new_findings">
+				<source>New findings</source>
+			</trans-unit>
+			<trans-unit id="new_services">
+				<source>New third-party services</source>
+			</trans-unit>
+			<trans-unit id="resolved">
+				<source>Resolved</source>
+			</trans-unit>
+			<trans-unit id="findings_intro">
+				<source>Every finding links to its details in the Utkiek portal: what was found, why it matters and what you can do.</source>
+			</trans-unit>
+			<trans-unit id="details_at_utkiek">
+				<source>Details at Utkiek</source>
+			</trans-unit>
+			<trans-unit id="third_party_services">
+				<source>Third-party services</source>
+			</trans-unit>
+			<trans-unit id="no_services">
+				<source>Utkiek did not detect any third-party services on the scanned pages.</source>
+			</trans-unit>
+			<trans-unit id="services_intro">
+				<source>Services of other providers that the scanned pages contacted.</source>
+			</trans-unit>
+			<trans-unit id="col_service">
+				<source>Service</source>
+			</trans-unit>
+			<trans-unit id="col_provider">
+				<source>Provider</source>
+			</trans-unit>
+			<trans-unit id="col_category">
+				<source>Category</source>
+			</trans-unit>
+			<trans-unit id="col_country">
+				<source>Country</source>
+			</trans-unit>
+			<trans-unit id="outside_eu">
+				<source>outside the EU/EEA</source>
+			</trans-unit>
+			<trans-unit id="unknown_domains.one">
+				<source>%d more external domain could not be assigned to a service. The portal lists it.</source>
+			</trans-unit>
+			<trans-unit id="unknown_domains.other">
+				<source>%d more external domains could not be assigned to a service. The portal lists them.</source>
+			</trans-unit>
+			<trans-unit id="as_of">
+				<source>This page shows the last result Utkiek sent to this website. As of: %s</source>
+			</trans-unit>
+			<trans-unit id="result_loading">
+				<source>The result could not be loaded yet. Reload this page in a moment.</source>
+			</trans-unit>
+			<trans-unit id="risk_high">
+				<source>High risk</source>
+			</trans-unit>
+			<trans-unit id="risk_note">
+				<source>Note</source>
+			</trans-unit>
+			<trans-unit id="new">
+				<source>New</source>
+			</trans-unit>
+		</body>
+	</file>
+</xliff>

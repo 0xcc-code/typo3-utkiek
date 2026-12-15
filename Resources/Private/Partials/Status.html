@@ -1,0 +1,76 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:comment>Traffic light, numbers, times and buttons: shared by the result view and the dashboard widget. Texts from the API are printed as text.</f:comment>
+<f:if condition="{status.update}">
+    <div class="alert alert-{f:if(condition: '{status.update.severity} == \'error\'', then: 'danger', else: 'info')}">{status.update.text}</div>
+</f:if>
+<f:if condition="{status.broken}">
+    <f:then>
+        <p>{l.connection_broken}</p>
+        <p><a href="{status.settingsUrl}" class="btn btn-default">{l.open_settings}</a></p>
+    </f:then>
+    <f:else if="{status.loading}">
+        <p>{l.loading_status}</p>
+        <p><a href="{status.settingsUrl}" class="btn btn-default">{l.open_settings}</a></p>
+    </f:else>
+    <f:else>
+        <f:for each="{status.messages}" as="message">
+            <p>{message}</p>
+        </f:for>
+        <f:if condition="{status.showSettingsLink}">
+            <p><a href="{status.settingsUrl}" class="btn btn-default">{l.open_settings}</a></p>
+        </f:if>
+
+        <f:if condition="{status.hasResult}">
+            <p class="utkiek-ampel">
+                <span class="utkiek-dot utkiek-dot-{status.ampel.class}" aria-hidden="true"></span><strong>{status.ampel.label}</strong>
+                {status.ampel.summary}
+            </p>
+            <f:if condition="{status.areas}">
+                <ul class="utkiek-areas">
+                    <f:for each="{status.areas}" as="area">
+                        <li><span class="utkiek-dot utkiek-dot-{area.class}" aria-hidden="true"></span><span class="visually-hidden">{area.text}: </span>{area.label}</li>
+                    </f:for>
+                </ul>
+            </f:if>
+            <f:if condition="{status.topFindings}">
+                <h4>{l.most_important}</h4>
+                <ul class="utkiek-findings">
+                    <f:for each="{status.topFindings}" as="finding">
+                        <li><span class="utkiek-risk utkiek-risk-{f:if(condition: finding.high, then: 'high', else: 'low')}">{finding.risk}</span> {finding.label}</li>
+                    </f:for>
+                </ul>
+            </f:if>
+        </f:if>
+        <f:if condition="{status.noResult}">
+            <p>{l.no_result_yet}</p>
+        </f:if>
+
+        <f:if condition="{status.times}">
+            <p class="utkiek-muted">
+                <f:for each="{status.times}" as="time" iteration="i">{time}<f:if condition="{i.isLast}"><f:else><br /></f:else></f:if></f:for>
+            </p>
+        </f:if>
+        <f:if condition="{status.locked}">
+            <p class="utkiek-muted">{status.locked} <a href="{status.plansUrl}" target="_blank" rel="noopener noreferrer">{l.compare_plans}</a></p>
+        </f:if>
+
+        <div class="utkiek-actions">
+            <f:if condition="{status.canScan}">
+                <f:render partial="ActionButton" arguments="{formUrl: status.formUrl, token: status.token, site: status.site, action: 'rescan', label: l.scan_now, class: 'btn-primary'}" />
+            </f:if>
+            <f:if condition="{status.wait}">
+                <span class="utkiek-muted">{status.wait}</span>
+            </f:if>
+            <f:if condition="{inWidget} && {status.hasResult}">
+                <a href="{status.resultUrl}" class="btn btn-default">{l.all_findings}</a>
+            </f:if>
+            <f:if condition="{status.portalUrl}">
+                <a href="{status.portalUrl}" class="btn btn-default" target="_blank" rel="noopener noreferrer">{l.view_in_portal}</a>
+            </f:if>
+        </div>
+        <f:if condition="{status.stale}">
+            <p class="utkiek-muted">{status.stale}</p>
+        </f:if>
+    </f:else>
+</f:if>
+</html>
