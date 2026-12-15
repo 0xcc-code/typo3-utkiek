@@ -3,7 +3,7 @@
 	"description": "Utkiek - Website check for cookies, trackers and external fonts. Connects a TYPO3 website to the Utkiek service and shows the result of the scans in the backend.",
 	"type": "typo3-cms-extension",
 	"license": "GPL-2.0-or-later",
-	"homepage": "https://utkiek.eu/typo3-website-check",
+	"homepage": "https://utkiek.eu/typo3-website-check?utm_source=typo3-extension&utm_medium=plugin&utm_campaign=directory",
 	"keywords": [
 		"TYPO3 CMS",
 		"privacy",

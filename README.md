@@ -11,7 +11,7 @@ notice and privacy policy can be found. When something changes, for example
 after an update, you get a message.
 
 **This extension needs an account at
-[utkiek.eu](https://utkiek.eu/typo3-website-check).** The scan itself runs on
+[utkiek.eu](https://utkiek.eu/typo3-website-check?utm_source=typo3-extension&utm_medium=plugin&utm_campaign=directory).** The scan itself runs on
 the servers of Utkiek, not in your TYPO3. The extension contains the
 connection only. The first scan, a 14-day trial and the Free plan cost
 nothing. Continuous monitoring needs a paid plan, see
